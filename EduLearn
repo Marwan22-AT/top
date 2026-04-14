@@ -1,0 +1,1477 @@
+
+html_code = '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - منصة الكورسات التعليمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-color: #667eea;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.ltr {
+            direction: ltr;
+            font-family: 'Poppins', 'Cairo', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .lang-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--accent-color);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover img {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .course-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-category {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        .course-price .original {
+            font-size: 1rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-right: 0.5rem;
+        }
+
+        .enroll-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .enroll-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .categories-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            background: white;
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .feature-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+        }
+
+        .author-info h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 6rem 2rem;
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--accent-color);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                transition: var(--transition);
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span data-en="EduLearn" data-ar="إيدوليرن">EduLearn</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a href="#courses" data-en="Courses" data-ar="الكورسات">Courses</a></li>
+                <li><a href="#categories" data-en="Categories" data-ar="التصنيفات">Categories</a></li>
+                <li><a href="#features" data-en="Features" data-ar="المميزات">Features</a></li>
+                <li><a href="#testimonials" data-en="Reviews" data-ar="الآراء">Reviews</a></li>
+                <li><button class="lang-btn" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i>
+                    <span id="langText">English</span>
+                </button></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-en="Master New Skills with Expert-Led Courses" data-ar="أتقن مهارات جديدة مع كورسات الخبراء">
+                    Master New Skills with Expert-Led Courses
+                </h1>
+                <p data-en="Access 1000+ courses from top instructors. Learn at your own pace, anytime, anywhere." data-ar="وصول إلى أكثر من 1000 كورس من أفضل المدربين. تعلم بوتك الخاص، في أي وقت وفي أي مكان.">
+                    Access 1000+ courses from top instructors. Learn at your own pace, anytime, anywhere.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i>
+                        <span data-en="Start Learning" data-ar="ابدأ التعلم">Start Learning</span>
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" alt="Students learning">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card scroll-reveal">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label" data-en="Active Students" data-ar="طالب نشط">Active Students</div>
+            </div>
+            <div class="stat-card scroll-reveal">
+                <div class="stat-number">500+</div>
+                <div class="stat-label" data-en="Expert Instructors" data-ar="مدرب خبير">Expert Instructors</div>
+            </div>
+            <div class="stat-card scroll-reveal">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label" data-en="Online Courses" data-ar="كورس أونلاين">Online Courses</div>
+            </div>
+            <div class="stat-card scroll-reveal">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label" data-en="Average Rating" data-ar="متوسط التقييم">Average Rating</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="section-header scroll-reveal">
+            <h2 data-en="Featured Courses" data-ar="الكورسات المميزة">Featured Courses</h2>
+            <p data-en="Choose from our wide range of courses designed to help you succeed" data-ar="اختر من مجموعتنا الواسعة من الكورسات المصممة لمساعدتك على النجاح">
+                Choose from our wide range of courses designed to help you succeed
+            </p>
+        </div>
+        <div class="courses-grid">
+            <!-- Course 1 -->
+            <div class="course-card scroll-reveal">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="Web Development">
+                    <span class="course-badge" data-en="Bestseller" data-ar="الأكثر مبيعاً">Bestseller</span>
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Development</div>
+                    <h3 class="course-title" data-en="Complete Web Development Bootcamp" data-ar="كورس تطوير الويب الشامل">
+                        Complete Web Development Bootcamp
+                    </h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 42h</span>
+                        <span><i class="fas fa-signal"></i> <span data-en="All Levels" data-ar="جميع المستويات">All Levels</span></span>
+                        <span><i class="fas fa-user"></i> 2.5k</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="original">$199</span>$49
+                        </div>
+                        <button class="enroll-btn" data-en="Enroll Now" data-ar="سجل الآن">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card scroll-reveal">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Data Science">
+                    <span class="course-badge" data-en="New" data-ar="جديد">New</span>
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Data Science</div>
+                    <h3 class="course-title" data-en="Data Science & Machine Learning" data-ar="علم البيانات والتعلم الآلي">
+                        Data Science & Machine Learning
+                    </h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 38h</span>
+                        <span><i class="fas fa-signal"></i> <span data-en="Intermediate" data-ar="متوسط">Intermediate</span></span>
+                        <span><i class="fas fa-user"></i> 1.8k</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="original">$249</span>$79
+                        </div>
+                        <button class="enroll-btn" data-en="Enroll Now" data-ar="سجل الآن">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card scroll-reveal">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop" alt="UI/UX Design">
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Design</div>
+                    <h3 class="course-title" data-en="UI/UX Design Masterclass" data-ar="كورس تصميم واجهات المستخدم">
+                        UI/UX Design Masterclass
+                    </h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 28h</span>
+                        <span><i class="fas fa-signal"></i> <span data-en="Beginner" data-ar="مبتدئ">Beginner</span></span>
+                        <span><i class="fas fa-user"></i> 3.2k</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="original">$149</span>$39
+                        </div>
+                        <button class="enroll-btn" data-en="Enroll Now" data-ar="سجل الآن">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 4 -->
+            <div class="course-card scroll-reveal">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Digital Marketing">
+                    <span class="course-badge" data-en="Popular" data-ar="شائع">Popular</span>
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Marketing</div>
+                    <h3 class="course-title" data-en="Digital Marketing Strategy 2024" data-ar="استراتيجية التسويق الرقمي 2024">
+                        Digital Marketing Strategy 2024
+                    </h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 22h</span>
+                        <span><i class="fas fa-signal"></i> <span data-en="All Levels" data-ar="جميع المستويات">All Levels</span></span>
+                        <span><i class="fas fa-user"></i> 4.1k</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="original">$129</span>$29
+                        </div>
+                        <button class="enroll-btn" data-en="Enroll Now" data-ar="سجل الآن">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 5 -->
+            <div class="course-card scroll-reveal">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop" alt="Mobile Development">
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Mobile</div>
+                    <h3 class="course-title" data-en="Flutter & Dart Complete Guide" data-ar="دليل Flutter و Dart الشامل">
+                        Flutter & Dart Complete Guide
+                    </h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 35h</span>
+                        <span><i class="fas fa-signal"></i> <span data-en="Intermediate" data-ar="متوسط">Intermediate</span></span>
+                        <span><i class="fas fa-user"></i> 2.1k</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="original">$179</span>$59
+                        </div>
+                        <button class="enroll-btn" data-en="Enroll Now" data-ar="سجل الآن">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 6 -->
+            <div class="course-card scroll-reveal">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&h=400&fit=crop" alt="Python">
+                    <span class="course-badge" data-en="Trending" data-ar="رائج">Trending</span>
+                </div>
+                <div class="course-content">
+                    <div class="course-category">Programming</div>
+                    <h3 class="course-title" data-en="Python for Everybody" data-ar="بايثون للجميع">
+                        Python for Everybody
+                    </h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 45h</span>
+                        <span><i class="fas fa-signal"></i> <span data-en="Beginner" data-ar="مبتدئ">Beginner</span></span>
+                        <span><i class="fas fa-user"></i> 5.6k</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="original">$99</span>$19
+                        </div>
+                        <button class="enroll-btn" data-en="Enroll Now" data-ar="سجل الآن">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="section-header scroll-reveal">
+            <h2 data-en="Browse Categories" data-ar="تصفح التصنيفات">Browse Categories</h2>
+            <p data-en="Explore courses by category and find your perfect match" data-ar="استكشف الكورسات حسب التصنيف واعثر على ما يناسبك">
+                Explore courses by category and find your perfect match
+            </p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card scroll-reveal">
+                <div class="category-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 data-en="Development" data-ar="تطوير">Development</h3>
+                <p data-en="250+ Courses" data-ar="+250 كورس">250+ Courses</p>
+            </div>
+            <div class="category-card scroll-reveal">
+                <div class="category-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 data-en="Design" data-ar="تصميم">Design</h3>
+                <p data-en="180+ Courses" data-ar="+180 كورس">180+ Courses</p>
+            </div>
+            <div class="category-card scroll-reveal">
+                <div class="category-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 data-en="Business" data-ar="أعمال">Business</h3>
+                <p data-en="120+ Courses" data-ar="+120 كورس">120+ Courses</p>
+            </div>
+            <div class="category-card scroll-reveal">
+                <div class="category-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3 data-en="Marketing" data-ar="تسويق">Marketing</h3>
+                <p data-en="90+ Courses" data-ar="+90 كورس">90+ Courses</p>
+            </div>
+            <div class="category-card scroll-reveal">
+                <div class="category-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 data-en="Data Science" data-ar="علم البيانات">Data Science</h3>
+                <p data-en="75+ Courses" data-ar="+75 كورس">75+ Courses</p>
+            </div>
+            <div class="category-card scroll-reveal">
+                <div class="category-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3 data-en="Photography" data-ar="تصوير">Photography</h3>
+                <p data-en="60+ Courses" data-ar="+60 كورس">60+ Courses</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header scroll-reveal">
+            <h2 data-en="Why Choose Us" data-ar="لماذا تختارنا">Why Choose Us</h2>
+            <p data-en="Discover the benefits of learning with our platform" data-ar="اكتشف فوائد التعلم على منصتنا">
+                Discover the benefits of learning with our platform
+            </p>
+        </div>
+        <div class="features-container">
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-en="Certified Courses" data-ar="كورسات معتمدة">Certified Courses</h3>
+                    <p data-en="Earn recognized certificates upon completion to boost your career" data-ar="احصل على شهادات معترف بها عند الإكمال لتعزيز مسيرتك المهنية">
+                        Earn recognized certificates upon completion to boost your career
+                    </p>
+                </div>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-infinity"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-en="Lifetime Access" data-ar="وصول مدى الحياة">Lifetime Access</h3>
+                    <p data-en="Learn at your own pace with unlimited access to course materials" data-ar="تعلم بوتك الخاص مع وصول غير محدود لمواد الكورس">
+                        Learn at your own pace with unlimited access to course materials
+                    </p>
+                </div>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-en="24/7 Support" data-ar="دعم على مدار الساعة">24/7 Support</h3>
+                    <p data-en="Get help whenever you need it from our dedicated support team" data-ar="احصل على المساعدة whenever you need it from our dedicated support team">
+                        Get help whenever you need it from our dedicated support team
+                    </p>
+                </div>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-en="Mobile Learning" data-ar="تعلم عبر الموبايل">Mobile Learning</h3>
+                    <p data-en="Access courses on any device, anytime, anywhere" data-ar="وصول للكورسات على أي جهاز، في أي وقت وفي أي مكان">
+                        Access courses on any device, anytime, anywhere
+                    </p>
+                </div>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-en="Expert Instructors" data-ar="مدربين خبراء">Expert Instructors</h3>
+                    <p data-en="Learn from industry professionals with real-world experience" data-ar="تعلم من محترفين في الصناعة ذوي خبرة عملية">
+                        Learn from industry professionals with real-world experience
+                    </p>
+                </div>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-en="Regular Updates" data-ar="تحديثات منتظمة">Regular Updates</h3>
+                    <p data-en="Stay current with constantly updated course content" data-ar="ابقَ على اطلاع بمحتوى الكورس المحدث باستمرار">
+                        Stay current with constantly updated course content
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header scroll-reveal">
+            <h2 data-en="What Our Students Say" data-ar="ماذا يقول طلابنا">What Our Students Say</h2>
+            <p data-en="Read testimonials from our satisfied learners" data-ar="اقرأ آراء متعلمينا الراضين">
+                Read testimonials from our satisfied learners
+            </p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card scroll-reveal">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text" data-en="The web development course completely changed my career. I went from zero coding knowledge to landing my dream job in just 6 months!" data-ar="غيّر كورس تطوير الويب مسيرتي المهنية بالكامل. انتقلت من عدم معرفة البرمجة إلى الحصول على وظيفة أحلامي في 6 أشهر فقط!">
+                    The web development course completely changed my career. I went from zero coding knowledge to landing my dream job in just 6 months!
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Sarah" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p data-en="Web Developer" data-ar="مطورة ويب">Web Developer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card scroll-reveal">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text" data-en="Amazing platform! The instructors are knowledgeable and the course structure is perfect for beginners. Highly recommended!" data-ar="منصة رائعة! المدربون على دراية وهيكل الكورس مثالي للمبتدئين. موصى به بشدة!">
+                    Amazing platform! The instructors are knowledgeable and the course structure is perfect for beginners. Highly recommended!
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Ahmed" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Ahmed Hassan</h4>
+                        <p data-en="Data Analyst" data-ar="محلل بيانات">Data Analyst</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card scroll-reveal">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text" data-en="I love the flexibility of learning at my own pace. The mobile app makes it easy to study during my commute. Great investment!" data-ar="أحب مرونة التعلم بوتي الخاص. تطبيق الموبايل يسهل الدراسة أثناء التنقل. استثمار رائع!">
+                    I love the flexibility of learning at my own pace. The mobile app makes it easy to study during my commute. Great investment!
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Maria" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Maria Garcia</h4>
+                        <p data-en="UX Designer" data-ar="مصممة UX">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container scroll-reveal">
+            <h2 data-en="Start Your Learning Journey Today" data-ar="ابدأ رحلة التعلم اليوم">Start Your Learning Journey Today</h2>
+            <p data-en="Join thousands of students and transform your career with our expert-led courses" data-ar="انضم إلى آلاف الطلاب وحوّل مسيرتك المهنية مع كورسات خبرائنا">
+                Join thousands of students and transform your career with our expert-led courses
+            </p>
+            <form class="cta-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                <input type="email" class="cta-input" placeholder="Enter your email" data-placeholder-ar="أدخل بريدك الإلكتروني" required>
+                <button type="submit" class="cta-btn" data-en="Get Started" data-ar="ابدأ الآن">Get Started</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> EduLearn</h3>
+                <p data-en="Empowering learners worldwide with quality education accessible to everyone, everywhere." data-ar="تمكين المتعلمين حول العالم بتعليم عالي الجودة متاح للجميع، في كل مكان.">
+                    Empowering learners worldwide with quality education accessible to everyone, everywhere.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="About Us" data-ar="من نحن">About Us</span></a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Courses" data-ar="الكورسات">Courses</span></a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Instructors" data-ar="المدربون">Instructors</span></a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Pricing" data-ar="الأسعار">Pricing</span></a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Support" data-ar="الدعم">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Help Center" data-ar="مركز المساعدة">Help Center</span></a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Terms of Service" data-ar="شروط الخدمة">Terms of Service</span></a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</span></a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-en="Contact Us" data-ar="تواصل معنا">Contact Us</span></a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Contact Info" data-ar="معلومات التواصل">Contact Info</h3>
+                <p><i class="fas fa-envelope"></i> support@edulearn.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> <span data-en="123 Education St, Learning City" data-ar="123 شارع التعليم، مدينة المعرفة">123 Education St, Learning City</span></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduLearn. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle
+        let currentLang = 'en';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.body.classList.toggle('ltr');
+            document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update all elements with data-en and data-ar attributes
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            // Update placeholder
+            document.querySelectorAll('[data-placeholder-ar]').forEach(el => {
+                el.placeholder = currentLang === 'ar' ? el.getAttribute('data-placeholder-ar') : 'Enter your email';
+            });
+            
+            // Update button text
+            document.getElementById('langText').textContent = currentLang === 'en' ? 'English' : 'العربية';
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = currentLang;
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add to cart/enroll functionality
+        document.querySelectorAll('.enroll-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.textContent;
+                this.innerHTML = '<i class="fas fa-check"></i> ' + (currentLang === 'ar' ? 'تم التسجيل!' : 'Enrolled!');
+                this.style.background = 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>'''
+
+# Save the HTML file
+with open('/mnt/kimi/output/edulearn_website.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("✅ Website created successfully!")
+print("📁 File saved to: /mnt/kimi/output/edulearn_website.html")
+print("\n🌟 Features included:")
+print("   • Responsive design (Mobile, Tablet, Desktop)")
+print("   • Arabic & English language support with toggle button")
+print("   • RTL/LTR direction switching")
+print("   • Modern gradient design with animations")
+print("   • Course cards with hover effects")
+print("   • Categories section")
+print("   • Student testimonials")
+print("   • Newsletter signup form")
+print("   • Smooth scrolling navigation")
+print("   • Mobile hamburger menu")
+print("   • Scroll reveal animations")
